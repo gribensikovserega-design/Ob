@@ -1,0 +1,515 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Тёплые обнимашки</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Макет: широкая колонка. Сверху герой с текстом и фигурами, затем плашка-дисклеймер,
+   затем подбор (возраст, направления) и сетка карточек игрушек. */
+:root {
+  --bg: #FFF7E3;
+  --surface: #FFFFFF;
+  --surface-2: #FFEFF3;
+  --pink: #F8C8D4;
+  --pink-deep: #B93F66;
+  --yellow: #FFE29A;
+  --yellow-soft: #FFF0C2;
+  --yellow-edge: #E3B947;
+  --yellow-ink: #6B4E00;
+  --ink: #44283A;
+  --muted: #7A5E6B;
+  --line: #F0D9DD;
+  --on-accent: #FFFFFF;
+  --c1: #F5B5C6;
+  --c2: #FFD978;
+  --c3: #FFC9AD;
+  --font-display: "Comfortaa", "Nunito", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #261B22; --surface: #33252E; --surface-2: #3D2B36; --pink: #5A3445;
+    --pink-deep: #F3A6BE; --yellow: #5E4A1C; --yellow-soft: #3F3320; --yellow-edge: #A98A2E;
+    --yellow-ink: #FFDB8A; --ink: #FBEAF0; --muted: #CBAFBB; --line: #4A3441;
+    --on-accent: #2A1520; --c1: #8A4A62; --c2: #8C6D22; --c3: #7A5043; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #261B22; --surface: #33252E; --surface-2: #3D2B36; --pink: #5A3445;
+  --pink-deep: #F3A6BE; --yellow: #5E4A1C; --yellow-soft: #3F3320; --yellow-edge: #A98A2E;
+  --yellow-ink: #FFDB8A; --ink: #FBEAF0; --muted: #CBAFBB; --line: #4A3441;
+  --on-accent: #2A1520; --c1: #8A4A62; --c2: #8C6D22; --c3: #7A5043; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 8px;
+}
+.wrap { max-width: 1080px; margin-inline: auto; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.2; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--pink-deep); outline-offset: 3px; }
+
+/* Шапка */
+.top { display: flex; align-items: center; gap: 10px; padding-block: 18px; }
+.top svg { flex: none; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+.top .free { margin-left: auto; font-size: .82rem; font-weight: 700; background: var(--yellow); color: var(--yellow-ink); padding: 6px 12px; border-radius: 999px; }
+
+/* Герой */
+.hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: center; padding-block: 16px 36px; }
+.hero > * { min-width: 0; }
+.hero h1 { font-size: clamp(1.7rem, 5.2vw, 2.9rem); }
+.hero h1 em { font-style: normal; color: var(--pink-deep); }
+.hero p { margin-top: 16px; font-size: 1.08rem; color: var(--muted); max-width: 52ch; }
+.hero .cta { margin-top: 24px; }
+.hero-art { max-width: 100%; }
+.hero-art svg { width: 100%; height: auto; display: block; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--pink-deep); color: var(--on-accent);
+  border: 0; border-radius: 14px; padding: 13px 22px;
+  font-weight: 800; text-decoration: none; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn.ghost { background: transparent; color: var(--pink-deep); border: 2px solid var(--pink-deep); }
+
+/* Дисклеймер */
+.promise { background: var(--yellow-soft); border: 2px solid var(--yellow-edge); border-radius: 24px; padding: clamp(20px, 4vw, 32px); }
+.promise .kicker { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; color: var(--yellow-ink); }
+.promise h2 { font-size: clamp(1.25rem, 3.4vw, 1.7rem); margin-top: 8px; }
+.promise .lead { margin-top: 12px; max-width: 70ch; }
+.checks { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.checks li { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border-radius: 16px; padding: 14px; min-width: 0; font-weight: 600; font-size: .95rem; }
+.checks svg { flex: none; margin-top: 2px; }
+.small-note { margin-top: 16px; font-size: .86rem; color: var(--muted); max-width: 75ch; }
+
+/* Подбор */
+.picker { margin-top: 44px; scroll-margin-top: 12px; }
+.picker > h2 { font-size: clamp(1.4rem, 3.8vw, 2rem); }
+.panel { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(18px, 4vw, 30px); display: grid; gap: 26px; }
+.step-title { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
+.step-title .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--pink); color: var(--ink); display: grid; place-items: center; font-size: .9rem; }
+.step-hint { margin-top: 4px; font-size: .9rem; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.chip { position: relative; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span { display: block; padding: 10px 18px; border-radius: 14px; border: 2px solid var(--line); background: var(--bg); font-weight: 700; transition: background .15s, border-color .15s; }
+.chip:hover span { border-color: var(--pink-deep); }
+.chip.age span { min-width: 104px; text-align: center; }
+.chip.age input:checked + span { background: var(--pink); border-color: var(--pink-deep); }
+.chip.cat input:checked + span { background: var(--yellow); border-color: var(--yellow-edge); color: var(--yellow-ink); }
+.chip input:focus-visible + span { outline: 3px solid var(--pink-deep); outline-offset: 2px; }
+.panel .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* Результаты */
+.results { margin-top: 40px; scroll-margin-top: 12px; }
+.res-head h2 { font-size: clamp(1.3rem, 3.6vw, 1.8rem); }
+.res-head p { margin-top: 8px; color: var(--muted); }
+.notice { margin-top: 14px; background: var(--surface-2); border-radius: 14px; padding: 12px 16px; font-weight: 600; }
+.grid { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 20px; }
+.toy { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.tile { background: var(--surface-2); }
+.tile svg, .tile .photo { display: block; width: 100%; height: 132px; }
+.tile .photo { object-fit: cover; }
+.s1 { fill: var(--c1); } .s2 { fill: var(--c2); } .s3 { fill: var(--c3); }
+.w { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.d { fill: var(--ink); }
+.ln { fill: none; stroke: var(--pink-deep); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.st1, .st2, .st3 { fill: none; stroke-linecap: round; }
+.st1 { stroke: var(--c1); stroke-width: 10; } .st2 { stroke: var(--c2); stroke-width: 10; } .st3 { stroke: var(--c3); stroke-width: 8; }
+.brand-mark { flex: none; }
+.toy-body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; min-width: 0; }
+.toy h3 { font-size: 1.1rem; overflow-wrap: anywhere; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tag { font-size: .8rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--pink); color: var(--ink); }
+.tag.age { background: var(--yellow); color: var(--yellow-ink); }
+.cert { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 700; color: var(--muted); margin-top: 10px; }
+.lab { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; color: var(--pink-deep); }
+.toy-body p.txt { margin-top: 4px; font-size: .95rem; }
+.toy ol { margin: 6px 0 0; padding-left: 20px; font-size: .95rem; display: grid; gap: 4px; }
+.safe { background: var(--yellow-soft); border-radius: 14px; padding: 12px 14px; font-size: .9rem; }
+.safe .lab { color: var(--yellow-ink); }
+.buy { margin-top: auto; }
+.buy .btn { width: 100%; }
+.more { margin-top: 24px; text-align: center; }
+
+.foot { margin-top: 56px; padding-block: 28px 36px; border-top: 2px dashed var(--line); font-size: .9rem; color: var(--muted); display: grid; gap: 10px; }
+.foot strong { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-art { max-width: 340px; }
+  .top .free { font-size: .75rem; padding: 5px 10px; }
+  .chip.age span { min-width: 0; padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="bear" viewBox="0 0 64 64">
+        <path d="M6 44 Q10 62 32 58" fill="none" stroke="var(--pink-deep)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M58 44 Q54 62 32 58" fill="none" stroke="var(--pink-deep)" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="15" cy="15" r="9" fill="var(--pink-deep)"/>
+        <circle cx="49" cy="15" r="9" fill="var(--pink-deep)"/>
+        <circle cx="15" cy="15" r="4" fill="var(--pink)"/>
+        <circle cx="49" cy="15" r="4" fill="var(--pink)"/>
+        <circle cx="32" cy="32" r="22" fill="var(--c2)"/>
+        <circle cx="19" cy="37" r="4" fill="var(--pink-deep)" opacity=".35"/>
+        <circle cx="45" cy="37" r="4" fill="var(--pink-deep)" opacity=".35"/>
+        <circle cx="24" cy="29" r="2.6" fill="var(--ink)"/>
+        <circle cx="40" cy="29" r="2.6" fill="var(--ink)"/>
+        <ellipse cx="32" cy="35" rx="4" ry="3" fill="var(--ink)"/>
+        <path d="M27 40 Q32 45 37 40" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M32 63 C25 57 23 53 26 50.5 C28.5 48.5 31 50 32 52 C33 50 35.5 48.5 38 50.5 C41 53 39 57 32 63 Z" fill="var(--pink)" stroke="var(--pink-deep)" stroke-width="1.5" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="top">
+    <svg class="brand-mark" width="46" height="46" viewBox="0 0 64 64" role="img" aria-label="Логотип «Тёплые обнимашки»"><use href="#bear"/></svg>
+    <span class="brand">Тёплые обнимашки</span>
+    <span class="free">Для родителей бесплатно</span>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Игрушки, которые развивают ребёнка и <em>в которых вы уверены</em></h1>
+      <p>Укажите возраст малыша и то, что хотите развивать: логику, счёт, творчество или другое. Мы покажем проверенные игрушки, расскажем, зачем они нужны и как с ними играть.</p>
+      <div class="cta"><button class="btn" id="goPicker" type="button">Подобрать игрушки</button></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 320 260">
+        <circle cx="160" cy="130" r="122" class="s1" opacity=".45"/>
+        <circle cx="266" cy="48" r="22" class="s2"/>
+        <circle cx="48" cy="210" r="16" class="s3"/>
+        <circle cx="274" cy="214" r="10" class="s1"/>
+        <use href="#bear" x="61" y="31" width="198" height="198"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="promise" aria-labelledby="promiseTitle">
+    <div class="kicker">Прежде чем начать</div>
+    <h2 id="promiseTitle">Мы не продаём игрушки. Мы продаём уверенность в выборе.</h2>
+    <p class="lead">В наш сервис не попадают подделки и опасный пластик. Мы фильтруем ассортимент по педагогическим критериям и требованиям безопасности. Для родителя это абсолютно бесплатно.</p>
+    <ul class="checks">
+      <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="var(--pink-deep)"/><path d="M6 11.5l3.2 3.2L16 8" fill="none" stroke="var(--on-accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Только оригинальные товары, без подделок</li>
+      <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="var(--pink-deep)"/><path d="M6 11.5l3.2 3.2L16 8" fill="none" stroke="var(--on-accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Сертификат соответствия и безопасные материалы</li>
+      <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="var(--pink-deep)"/><path d="M6 11.5l3.2 3.2L16 8" fill="none" stroke="var(--on-accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Понятная польза для возраста ребёнка</li>
+    </ul>
+    <p class="small-note">Подборка носит справочный характер. Возрастная маркировка и инструкция производителя главнее. Маленьких детей не оставляйте с игрушками без присмотра взрослого.</p>
+  </section>
+
+  <section class="picker" id="picker">
+    <h2>Подбор игрушек за минуту</h2>
+    <div class="panel">
+      <div>
+        <div class="step-title"><span class="n">1</span>Сколько лет ребёнку?</div>
+        <div class="chips" id="ages" role="radiogroup" aria-label="Возраст ребёнка"></div>
+      </div>
+      <div>
+        <div class="step-title"><span class="n">2</span>Что хотите развивать?</div>
+        <p class="step-hint">Можно выбрать несколько направлений. Если ничего не выбрано, покажем всё подходящее по возрасту.</p>
+        <div class="chips" id="cats"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="show" type="button">Показать подборку</button>
+        <button class="btn ghost" id="reset" type="button">Сбросить направления</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="results" id="results" aria-live="polite"></section>
+
+  <footer class="foot">
+    <p><strong>Тёплые обнимашки.</strong> Мы не продаём игрушки, мы продаём уверенность в выборе. Сервис бесплатен для родителей.</p>
+    <p>Кнопки «Где купить» ведут к магазинам-партнёрам. Мы отбираем игрушки по педагогическим критериям и требованиям безопасности, но перед игрой всегда читайте инструкцию производителя.</p>
+  </footer>
+</div>
+
+<script>
+var AGES = [
+  { label: "0–1 год", min: 0, max: 1 },
+  { label: "1–2 года", min: 1, max: 2 },
+  { label: "2–3 года", min: 2, max: 3 },
+  { label: "3–5 лет", min: 3, max: 5 },
+  { label: "5–7 лет", min: 5, max: 7 },
+  { label: "7–10 лет", min: 7, max: 10 }
+];
+var CATS = [
+  { id: "logic", name: "Логика" },
+  { id: "math", name: "Математика" },
+  { id: "art", name: "Творчество" },
+  { id: "motor", name: "Мелкая моторика" },
+  { id: "speech", name: "Речь и чтение" },
+  { id: "music", name: "Музыка и ритм" },
+  { id: "science", name: "Наука и опыты" },
+  { id: "move", name: "Движение" }
+];
+var CAT_NAME = {};
+CATS.forEach(function (c) { CAT_NAME[c.id] = c.name; });
+
+var TOYS = [
+  { n: "Силиконовый прорезыватель-погремушка", a: [0, 1], c: ["motor", "music"],
+    why: "Малыш учится хватать, перекладывать предмет из руки в руку и связывать своё движение со звуком. Заодно массирует дёсны при прорезывании зубов.",
+    steps: ["Вложите игрушку в ладонь малышу и подождите, пока он её схватит.", "Слегка встряхните погремушку, чтобы он услышал звук, и дайте повторить самому.", "Перед игрой вымойте игрушку и ополосните тёплой водой."],
+    safe: "Цельная литая форма без разборных частей, пищевой силикон. Не давайте игрушку со следами надрывов." },
+  { n: "Развивающий коврик с дугами", a: [0, 1], c: ["motor", "move"],
+    why: "Лёжа на животе и на спине, малыш тянется к подвескам, укрепляет мышцы шеи и спины и готовится переворачиваться и ползать.",
+    steps: ["Положите малыша на спину на 5–10 минут и покажите подвеску.", "Переверните его на живот и положите яркую игрушку чуть впереди.", "Раз в неделю меняйте подвески местами, чтобы сохранить интерес."],
+    safe: "Подвески на коротких прочных креплениях без длинных шнуров. Ребёнок на коврике всегда под присмотром." },
+  { n: "Мягкие кубики с картинками", a: [0, 3], c: ["motor", "logic"],
+    why: "Кубики можно сжимать, перекладывать, ставить друг на друга. Так формируются хват, глазомер и первые представления о форме и размере.",
+    steps: ["Дайте малышу один кубик и дождитесь, пока он его исследует.", "Поставьте два кубика друг на друга и предложите повторить.", "Когда освоится, стройте башню и называйте картинки на гранях."],
+    safe: "Мягкий нетоксичный материал, крупный размер, который не поместится в рот целиком." },
+  { n: "Мягкая книжка с шуршащими страницами", a: [0, 2], c: ["speech", "motor"],
+    why: "Знакомит ребёнка с книгой и учит связывать картинку со словом. Страницы разной фактуры развивают осязание.",
+    steps: ["Покажите картинку и чётко назовите предмет.", "Дайте потрогать страницы, пошуршать, найти знакомые картинки.", "Читайте 2–3 минуты, не дольше, чем малыш сохраняет интерес."],
+    safe: "Текстиль без мелких пришитых деталей. Перед игрой проверьте швы: нитки не должны торчать." },
+  { n: "Пирамидка из стаканчиков", a: [1, 3], c: ["logic", "motor"],
+    why: "Ребёнок сравнивает размеры, учится вкладывать и строить башню. Развиваются точность движений и понимание «больше» и «меньше».",
+    steps: ["Покажите, как вложить маленький стаканчик в большой.", "Стройте башню от самого большого стаканчика к самому маленькому.", "Спрашивайте: «Где большой? А где маленький?»"],
+    safe: "Крупные стаканчики из пищевого пластика без запаха и без мелких деталей." },
+  { n: "Деревянный сортер с геометрическими формами", a: [1, 3], c: ["logic", "motor", "speech"],
+    why: "Малыш подбирает фигуру к отверстию, запоминает названия форм и учится решать простые задачи методом проб и ошибок.",
+    steps: ["Назовите форму: «Это круг» — и дайте подержать.", "Помогите найти подходящее отверстие и опустить фигуру.", "Постепенно добавляйте новые формы и просите найти нужную."],
+    safe: "Гладкое дерево со сглаженными краями, покрытие на водной основе. Фигуры крупнее детского кулачка." },
+  { n: "Набор шейкеров и бубен", a: [1, 4], c: ["music", "move"],
+    why: "Ритм помогает чувствовать темп, слушать и повторять. Игра под музыку развивает координацию и запас слов.",
+    steps: ["Включите спокойную мелодию и покажите, как трясти шейкер.", "Играйте в «тихо» и «громко», меняя силу удара.", "Остановите музыку: пусть ребёнок замрёт вместе с вами."],
+    safe: "Корпус закрытый, наполнитель недоступен. Проверяйте, плотно ли закрыта крышка." },
+  { n: "Деревянная шнуровка", a: [2, 5], c: ["motor", "logic"],
+    why: "Продевание шнурка готовит руку к письму, учит внимательности и последовательным действиям.",
+    steps: ["Покажите, как продеть шнурок в одно отверстие.", "Предложите продеть в соседнее и затянуть.", "Усложняйте: просите шнуровать по схеме или «по порядку»."],
+    safe: "Шнурок короткий, не длиннее ладони взрослого с запястьем. Игра только в присутствии взрослого." },
+  { n: "Пазл-вкладыш с крупными элементами", a: [2, 4], c: ["logic", "speech"],
+    why: "Ребёнок учится видеть целое по частям, сопоставлять формы и называть предметы на картинках.",
+    steps: ["Достаньте все детали и назовите картинки.", "Покажите, как вернуть одну деталь на место.", "Следующий пазл предложите собрать самому, подсказывайте при затруднении."],
+    safe: "Плотное дерево или картон без заусенцев, детали не слишком мелкие для возраста." },
+  { n: "Деревянные счёты", a: [2, 5], c: ["math", "motor"],
+    why: "Наглядно показывают, что такое «один», «много», «больше» и «меньше». Подвижные бусины тренируют пальцы.",
+    steps: ["Сдвигайте бусины по одной и считайте вслух.", "Попросите отложить 2, 3, 5 бусин.", "Позже показывайте простое сложение: было 2, добавили 1."],
+    safe: "Бусины прочно закреплены, рамка без сколов. Периодически проверяйте крепления." },
+  { n: "Тесто для лепки на натуральной основе", a: [2, 6], c: ["art", "motor"],
+    why: "Лепка развивает силу пальцев и воображение. Ребёнок учится превращать идею в форму.",
+    steps: ["Дайте ребёнку размять тесто, пусть привыкнет к нему.", "Скатайте шарик, колбаску, лепёшку и предложите повторить.", "Придумайте историю и вылепите героев."],
+    safe: "Тесто несъедобное, даже если основа пищевая. После игры закрывайте банку и не оставляйте тесто на мебели." },
+  { n: "Мягкая балансирная дорожка", a: [2, 6], c: ["move"],
+    why: "Ходьба по модулям тренирует равновесие, координацию и уверенность в движениях.",
+    steps: ["Выложите дорожку из 4–6 модулей на ровном полу.", "Пройдите по ней вместе, держа ребёнка за руку.", "Позже предложите пройти самостоятельно, с мешочком на голове или с мячом в руках."],
+    safe: "Нескользящее основание, плотная пена, игра на ровной поверхности вдали от острых углов." },
+  { n: "Ксилофон с цветными пластинами", a: [2, 6], c: ["music", "motor"],
+    why: "Ребёнок связывает цвет, высоту звука и движение руки. Это первый шаг к музыкальному слуху.",
+    steps: ["Ударьте по одной пластине и дайте послушать звук.", "Пусть малыш найдёт «низкий» и «высокий» звук.", "Сыграйте простую мелодию по цветам: красный, жёлтый, зелёный."],
+    safe: "Палочки без острых краёв, пластины и крепления не должны шататься." },
+  { n: "Пальчиковые краски", a: [2, 6], c: ["art", "motor"],
+    why: "Рисование ладошками и пальцами развивает фантазию, чувство цвета и осязание. Результат виден сразу, поэтому ребёнок быстро входит во вкус.",
+    steps: ["Расстелите клеёнку и наденьте на ребёнка фартук.", "Покажите отпечаток ладони, затем пальцев.", "Смешивайте два цвета и смотрите, какой получился третий."],
+    safe: "Водорастворимые гипоаллергенные краски с подтверждением безопасности. Не ешьте краску и мойте руки после игры." },
+  { n: "Магнитный конструктор с крупными деталями", a: [3, 8], c: ["logic", "art", "science"],
+    why: "Из плоских и объёмных деталей получаются дома, машины и фигуры. Ребёнок учится планировать, видит геометрию и знакомится с магнетизмом.",
+    steps: ["Соберите простой квадрат и куб, показывая, как детали притягиваются.", "Предложите построить дом по картинке.", "Придумайте свою постройку и расскажите, что получилось."],
+    safe: "Магниты полностью запаяны в корпус, детали крупные. Не давайте набор детям до 3 лет и регулярно проверяйте целостность деталей." },
+  { n: "Карточки «Считаем до 10»", a: [3, 6], c: ["math", "speech"],
+    why: "Карточки с предметами и цифрами учат соотносить количество и число. Заодно пополняется словарный запас.",
+    steps: ["Разложите карточки по порядку и посчитайте предметы на каждой.", "Попросите ребёнка найти карточку с тремя предметами.", "Играйте в «Что пропало?»: уберите одну карточку и спросите, какой цифры не хватает."],
+    safe: "Плотный картон с закруглёнными углами и безопасной печатью." },
+  { n: "Речевое лото «Звуки и слова»", a: [3, 7], c: ["speech", "logic"],
+    why: "Ребёнок слушает слова, находит нужную картинку и учится различать звуки. Игра хорошо готовит к чтению.",
+    steps: ["Раздайте игрокам по одному игровому полю.", "Ведущий называет слово, участники ищут картинку на поле.", "Попросите назвать первый звук в слове и придумать похожее слово."],
+    safe: "Прочный картон, фишки не мельче детской ладони для возраста 3–4 лет." },
+  { n: "Мозаика с крупными фишками", a: [3, 7], c: ["art", "logic", "motor"],
+    why: "Выкладывая картинки, ребёнок тренирует пальцы, усидчивость и чувство цвета, учится работать по образцу.",
+    steps: ["Начните с простого шаблона и вместе выложите фишками.", "Предложите повторить узор на другом поле.", "Позже придумывайте свои рисунки: цветок, дом, машину."],
+    safe: "Фишки крупные, с гладкими краями. До 3 лет игра только с взрослым." },
+  { n: "Мягкий мяч и кегли", a: [3, 7], c: ["move", "math"],
+    why: "Бросать, катить и сбивать кегли — отличная тренировка меткости и координации. Сбитые кегли можно считать.",
+    steps: ["Расставьте кегли в ряд и покажите, как катить мяч.", "Считайте вслух, сколько кеглей упало.", "Усложните: катите мяч с разного расстояния и сравнивайте результаты."],
+    safe: "Мягкий мяч, устойчивые кегли без острых краёв. Играйте на свободном пространстве." },
+  { n: "Набор юного исследователя", a: [4, 9], c: ["science", "speech", "motor"],
+    why: "Лупа, пинцет и контейнеры превращают прогулку в экспедицию. Ребёнок наблюдает, сравнивает, учится рассказывать об увиденном.",
+    steps: ["Выберите объект: лист, камень, песок.", "Рассмотрите его в лупу и опишите: цвет, форма, текстура.", "Сложите находки в контейнеры и подпишите."],
+    safe: "Лупа из ударопрочного пластика. Не смотрите через неё на солнце. Мелкие находки собирайте в присутствии взрослого." },
+  { n: "Настольная игра-лабиринт", a: [5, 10], c: ["logic"],
+    why: "Двигая фишки и меняя путь, ребёнок планирует несколько шагов вперёд и предугадывает действия соперника.",
+    steps: ["Прочитайте правила вместе и сыграйте пробный круг.", "Следующий раунд играйте по-настоящему, объясняя свои ходы.", "Меняйте расположение стенок, чтобы лабиринт не наскучил."],
+    safe: "Прочные детали без острых краёв. Рекомендуемый возраст на коробке соблюдайте." },
+  { n: "Деревянный танграм", a: [5, 10], c: ["logic", "math", "art"],
+    why: "Семь фигур, из которых собираются сотни силуэтов. Ребёнок тренирует пространственное мышление и знакомится с геометрией.",
+    steps: ["Начните со сборки квадрата из всех семи фигур.", "Выбирайте карточки с силуэтами и повторяйте их.", "Придумывайте собственные фигуры и рисуйте их."],
+    safe: "Шлифованное дерево без заусенцев, краска на водной основе." },
+  { n: "Скетчбук и акварель", a: [5, 10], c: ["art", "motor"],
+    why: "Работа с красками учит смешивать цвета, планировать композицию и доводить дело до результата.",
+    steps: ["Нарисуйте простой предмет карандашом.", "Закрасьте его акварелью, добавляя воды для светлых оттенков.", "Подпишите работу и дату, чтобы видеть, как растёт мастерство."],
+    safe: "Краски с подтверждением безопасности для детей, плотная бумага. Мойте кисти и руки после занятия." },
+  { n: "Детская укулеле", a: [5, 10], c: ["music", "motor"],
+    why: "Четыре струны и простые аккорды позволяют быстро сыграть первую мелодию. Развиваются слух, терпение и ловкость пальцев.",
+    steps: ["Настройте инструмент и покажите, как держать укулеле.", "Начните с одной струны и повторите простую мелодию.", "Выучите первый аккорд и сыграйте любимую песню."],
+    safe: "Закруглённые края корпуса, мягкие струны. Следите, чтобы колки не откручивались." },
+  { n: "Настольная игра на сложение и вычитание", a: [6, 10], c: ["math", "logic"],
+    why: "Игровой процесс помогает запомнить состав числа и тренирует счёт в пределах 20 без скуки.",
+    steps: ["Бросайте кубики, считайте очки и двигайте фишки.", "Попросите ребёнка проговаривать вычисления вслух.", "Придумайте задачи для соперника: «Сколько осталось до финиша?»"],
+    safe: "Картон и пластик без запаха. Кубики достаточно крупные для возраста." },
+  { n: "Шахматы для детей", a: [6, 10], c: ["logic", "math"],
+    why: "Шахматы учат думать на несколько ходов вперёд, принимать решения и спокойно относиться к проигрышу.",
+    steps: ["Познакомьтесь с фигурами и расставьте их на доске.", "Изучите ходы по одной фигуре за раз.", "Играйте короткие партии и обсуждайте, какой ход был лучшим."],
+    safe: "Дерево с шлифованной поверхностью, фигуры устойчивые и не слишком мелкие." },
+  { n: "Конструктор с шестерёнками и рычагами", a: [6, 10], c: ["science", "logic", "motor"],
+    why: "Собирая механизмы, ребёнок видит, как работают шестерёнки, рычаги и колёса. Так рождается интерес к технике.",
+    steps: ["Соберите первую модель по инструкции вместе.", "Проверьте, как она работает, и объясните принцип.", "Измените одну деталь и посмотрите, что изменится."],
+    safe: "Соблюдайте возраст на упаковке. Мелкие детали храните в коробке, не оставляйте их на полу." },
+  { n: "Набор для безопасных опытов", a: [6, 10], c: ["science", "speech"],
+    why: "Вулкан из соды, кристаллы, цветные жидкости: ребёнок наблюдает, делает выводы и пересказывает, что произошло.",
+    steps: ["Прочитайте инструкцию к опыту и подготовьте рабочее место.", "Угадайте, что произойдёт, и запишите гипотезу.", "Проведите опыт, сравните с прогнозом и обсудите результат."],
+    safe: "Опыты только с взрослым, в фартуке и на клеёнке. Реактивы нельзя пробовать на вкус." }
+];
+
+var state = { age: 3, cats: ["logic", "art"], shown: 6 };
+
+function plural(n) {
+  var m = n % 10, h = n % 100;
+  if (m === 1 && h !== 11) return "год";
+  if (m >= 2 && m <= 4 && (h < 12 || h > 14)) return "года";
+  return "лет";
+}
+function ageLabel(a) { return a[0] + "–" + a[1] + " " + plural(a[1]); }
+
+var CHECK = '<svg width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="var(--pink-deep)"/><path d="M6 11.5l3.2 3.2L16 8" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+// Иллюстрации игрушек в порядке массива TOYS.
+// Чтобы показать настоящую фотографию, добавьте игрушке поле photo (data: URI или файл рядом со страницей).
+var ART = [
+  '<circle cx="84" cy="52" r="26" class="st1"/><path d="M102 72 L140 90" class="st2"/><circle cx="150" cy="92" r="12" class="s3"/><circle cx="84" cy="52" r="8" class="s2"/>',
+  '<ellipse cx="100" cy="92" rx="78" ry="14" class="s1"/><path d="M36 88 Q100 0 164 88" class="st2"/><circle cx="72" cy="58" r="9" class="s3"/><circle cx="100" cy="44" r="9" class="s1"/><circle cx="128" cy="58" r="9" class="s3"/>',
+  '<rect x="50" y="62" width="44" height="44" rx="10" class="s1"/><rect x="102" y="62" width="44" height="44" rx="10" class="s2"/><rect x="76" y="14" width="44" height="44" rx="10" class="s3"/><circle cx="98" cy="36" r="8" class="w"/>',
+  '<rect x="32" y="22" width="68" height="70" rx="10" class="s1"/><rect x="100" y="22" width="68" height="70" rx="10" class="s2"/><circle cx="66" cy="54" r="14" class="s3"/><rect x="114" y="40" width="40" height="8" rx="4" class="w"/><rect x="114" y="58" width="40" height="8" rx="4" class="w"/>',
+  '<rect x="52" y="76" width="96" height="30" rx="9" class="s1"/><rect x="66" y="50" width="68" height="28" rx="9" class="s2"/><rect x="80" y="28" width="40" height="24" rx="9" class="s3"/><circle cx="100" cy="18" r="8" class="s1"/>',
+  '<rect x="36" y="48" width="128" height="58" rx="12" class="s2"/><circle cx="68" cy="30" r="14" class="s1"/><rect x="92" y="16" width="26" height="26" rx="5" class="s3"/><polygon points="144,14 160,42 128,42" class="s1"/><circle cx="68" cy="77" r="12" class="w"/><rect x="92" y="65" width="24" height="24" rx="4" class="w"/><polygon points="144,65 158,89 130,89" class="w"/>',
+  '<circle cx="70" cy="58" r="36" class="s1"/><circle cx="70" cy="58" r="22" class="w"/><circle cx="70" cy="18" r="6" class="s2"/><circle cx="110" cy="58" r="6" class="s2"/><circle cx="70" cy="98" r="6" class="s2"/><circle cx="30" cy="58" r="6" class="s2"/><ellipse cx="152" cy="62" rx="20" ry="30" class="s2" transform="rotate(20 152 62)"/><path d="M142 50 Q152 62 162 50" class="ln"/>',
+  '<rect x="46" y="16" width="108" height="80" rx="18" class="s3"/><circle cx="74" cy="42" r="6" class="w"/><circle cx="126" cy="42" r="6" class="w"/><circle cx="74" cy="72" r="6" class="w"/><circle cx="126" cy="72" r="6" class="w"/><path d="M74 42 L126 72 M126 42 L74 72" class="ln"/>',
+  '<rect x="40" y="28" width="60" height="56" rx="8" class="s1"/><rect x="104" y="28" width="60" height="56" rx="8" class="s2"/><circle cx="100" cy="56" r="11" class="s1"/><circle cx="72" cy="86" r="0" class="w"/><rect x="72" y="86" width="56" height="18" rx="6" class="s3"/>',
+  '<rect x="36" y="14" width="128" height="84" rx="12" class="s3"/><path d="M48 34 H152 M48 56 H152 M48 78 H152" class="ln"/><circle cx="62" cy="34" r="8" class="s1"/><circle cx="80" cy="34" r="8" class="s1"/><circle cx="130" cy="34" r="8" class="s2"/><circle cx="98" cy="56" r="8" class="s2"/><circle cx="116" cy="56" r="8" class="s2"/><circle cx="62" cy="78" r="8" class="s1"/><circle cx="138" cy="78" r="8" class="s2"/>',
+  '<ellipse cx="68" cy="78" rx="34" ry="22" class="s1"/><ellipse cx="130" cy="82" rx="32" ry="20" class="s2"/><circle cx="100" cy="42" r="24" class="s3"/><circle cx="91" cy="38" r="3" class="d"/><circle cx="109" cy="38" r="3" class="d"/><path d="M92 48 Q100 55 108 48" class="ln"/>',
+  '<rect x="18" y="72" width="48" height="26" rx="13" class="s1"/><rect x="70" y="56" width="48" height="26" rx="13" class="s2"/><rect x="122" y="40" width="48" height="26" rx="13" class="s3"/><circle cx="146" cy="22" r="9" class="s1"/>',
+  '<rect x="26" y="16" width="22" height="76" rx="6" class="s1"/><rect x="52" y="24" width="22" height="64" rx="6" class="s2"/><rect x="78" y="32" width="22" height="52" rx="6" class="s3"/><rect x="104" y="40" width="22" height="40" rx="6" class="s1"/><rect x="130" y="48" width="22" height="28" rx="6" class="s2"/><path d="M158 100 L180 52" class="st3"/><circle cx="182" cy="48" r="9" class="s1"/>',
+  '<rect x="30" y="54" width="42" height="48" rx="10" class="s1"/><rect x="78" y="54" width="42" height="48" rx="10" class="s2"/><rect x="126" y="54" width="42" height="48" rx="10" class="s3"/><rect x="36" y="44" width="30" height="12" rx="4" class="w"/><rect x="84" y="44" width="30" height="12" rx="4" class="w"/><rect x="132" y="44" width="30" height="12" rx="4" class="w"/><circle cx="56" cy="22" r="10" class="s2"/><circle cx="100" cy="18" r="8" class="s1"/><circle cx="146" cy="24" r="11" class="s3"/>',
+  '<rect x="36" y="52" width="52" height="52" rx="6" class="s1"/><polygon points="112,104 168,104 140,54" class="s2"/><rect x="62" y="16" width="38" height="38" rx="4" class="s3" transform="rotate(10 81 35)"/><circle cx="154" cy="28" r="10" class="s1"/>',
+  '<rect x="40" y="22" width="58" height="76" rx="10" class="s1" transform="rotate(-10 69 60)"/><rect x="102" y="22" width="58" height="76" rx="10" class="s2" transform="rotate(8 131 60)"/><circle cx="60" cy="50" r="5" class="w"/><circle cx="76" cy="62" r="5" class="w"/><circle cx="60" cy="74" r="5" class="w"/><circle cx="124" cy="48" r="5" class="w"/><circle cx="140" cy="48" r="5" class="w"/><circle cx="132" cy="68" r="5" class="w"/>',
+  '<rect x="38" y="16" width="36" height="36" rx="8" class="s1"/><rect x="82" y="16" width="36" height="36" rx="8" class="s2"/><rect x="126" y="16" width="36" height="36" rx="8" class="s3"/><rect x="38" y="60" width="36" height="36" rx="8" class="s3"/><rect x="82" y="60" width="36" height="36" rx="8" class="s1"/><rect x="126" y="60" width="36" height="36" rx="8" class="s2"/><circle cx="100" cy="78" r="9" class="w"/>',
+  '<rect x="36" y="14" width="128" height="84" rx="14" class="s3"/><circle cx="58" cy="36" r="8" class="s1"/><circle cx="80" cy="36" r="8" class="w"/><circle cx="102" cy="36" r="8" class="s2"/><circle cx="124" cy="36" r="8" class="w"/><circle cx="146" cy="36" r="8" class="s1"/><circle cx="58" cy="56" r="8" class="w"/><circle cx="80" cy="56" r="8" class="s2"/><circle cx="102" cy="56" r="8" class="s1"/><circle cx="124" cy="56" r="8" class="s2"/><circle cx="146" cy="56" r="8" class="w"/><circle cx="58" cy="76" r="8" class="s2"/><circle cx="80" cy="76" r="8" class="w"/><circle cx="102" cy="76" r="8" class="s1"/><circle cx="124" cy="76" r="8" class="w"/><circle cx="146" cy="76" r="8" class="s2"/>',
+  '<circle cx="54" cy="64" r="30" class="s1"/><path d="M26 56 Q54 40 82 56" class="ln"/><rect x="104" y="44" width="20" height="54" rx="10" class="s2"/><rect x="130" y="44" width="20" height="54" rx="10" class="s3"/><rect x="156" y="44" width="20" height="54" rx="10" class="s2"/><circle cx="114" cy="36" r="9" class="s2"/><circle cx="140" cy="36" r="9" class="s3"/><circle cx="166" cy="36" r="9" class="s2"/>',
+  '<circle cx="88" cy="48" r="30" class="st2"/><circle cx="88" cy="48" r="22" class="w"/><ellipse cx="88" cy="48" rx="8" ry="12" class="s1"/><path d="M110 72 L146 100" class="st1"/><ellipse cx="156" cy="36" rx="20" ry="10" class="s3" transform="rotate(-30 156 36)"/>',
+  '<rect x="46" y="14" width="108" height="84" rx="14" class="s2"/><path d="M60 30 H138 V50 H76 V68 H138 V82" class="ln"/><circle cx="60" cy="30" r="6" class="s1"/><circle cx="138" cy="82" r="6" class="d"/>',
+  '<polygon points="40,92 100,92 70,40" class="s1"/><polygon points="100,92 160,92 130,40" class="s2"/><polygon points="70,40 130,40 100,14" class="s3"/><rect x="88" y="66" width="24" height="26" rx="3" class="w"/>',
+  '<rect x="30" y="16" width="74" height="86" rx="10" class="w"/><rect x="30" y="16" width="14" height="86" rx="6" class="s1"/><circle cx="76" cy="46" r="14" class="s2"/><path d="M54 82 Q76 62 98 82" class="ln"/><ellipse cx="140" cy="68" rx="30" ry="26" class="s3"/><circle cx="128" cy="60" r="6" class="s1"/><circle cx="146" cy="56" r="6" class="s2"/><circle cx="150" cy="76" r="6" class="w"/><path d="M150 18 L174 44" class="st1"/>',
+  '<circle cx="66" cy="72" r="26" class="s1"/><circle cx="66" cy="48" r="16" class="s1"/><circle cx="66" cy="60" r="8" class="d"/><path d="M84 50 L152 22" class="st3"/><circle cx="160" cy="20" r="9" class="s2"/>',
+  '<rect x="28" y="32" width="56" height="56" rx="12" class="w"/><circle cx="44" cy="48" r="5" class="d"/><circle cx="56" cy="60" r="5" class="d"/><circle cx="68" cy="72" r="5" class="d"/><path d="M92 60 H108 M100 52 V68" class="ln"/><rect x="116" y="32" width="56" height="56" rx="12" class="s1"/><circle cx="134" cy="50" r="5" class="d"/><circle cx="154" cy="70" r="5" class="d"/>',
+  '<rect x="36" y="64" width="32" height="32" class="s1"/><rect x="68" y="64" width="32" height="32" class="s3"/><rect x="100" y="64" width="32" height="32" class="s1"/><rect x="132" y="64" width="32" height="32" class="s3"/><circle cx="84" cy="22" r="11" class="s2"/><path d="M72 62 L77 34 H91 L96 62 Z" class="s2"/><rect x="68" y="58" width="32" height="8" rx="4" class="s2"/>',
+  '<circle cx="84" cy="54" r="30" class="s1"/><circle cx="84" cy="54" r="11" class="w"/><rect x="78" y="14" width="12" height="16" rx="3" class="s1"/><rect x="78" y="78" width="12" height="16" rx="3" class="s1"/><rect x="44" y="48" width="16" height="12" rx="3" class="s1"/><rect x="108" y="48" width="16" height="12" rx="3" class="s1"/><circle cx="142" cy="78" r="18" class="s2"/><circle cx="142" cy="78" r="6" class="w"/><rect x="136" y="54" width="12" height="10" rx="3" class="s2"/><rect x="156" y="72" width="10" height="12" rx="3" class="s2"/>',
+  '<path d="M88 14 H112 V44 L144 92 Q150 102 138 102 H62 Q50 102 56 92 L88 44 Z" class="w"/><path d="M72 74 H128 L144 92 Q150 102 138 102 H62 Q50 102 56 92 Z" class="s1"/><circle cx="96" cy="58" r="5" class="s2"/><circle cx="110" cy="46" r="4" class="s3"/><circle cx="100" cy="6" r="0" class="w"/><circle cx="150" cy="40" r="8" class="s2"/><circle cx="48" cy="34" r="6" class="s3"/>'
+];
+
+function art(i, t) {
+  if (t.photo) return '<div class="tile"><img class="photo" src="' + t.photo + '" alt="' + t.n + '" loading="lazy"></div>';
+  return '<div class="tile"><svg viewBox="0 0 200 112" role="img" aria-label="Иллюстрация: ' + t.n + '">' + (ART[i] || "") + '</svg></div>';
+}
+
+function card(t, i) {
+  var tags = t.c.map(function (id) { return '<span class="tag">' + CAT_NAME[id] + '</span>'; }).join("");
+  var steps = t.steps.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+  return '<article class="toy">' + art(i, t) +
+    '<div class="toy-body">' +
+      '<div><h3>' + t.n + '</h3>' +
+        '<div class="meta"><span class="tag age">' + ageLabel(t.a) + '</span>' + tags + '</div>' +
+        '<div class="cert">' + CHECK + 'Сертификат проверен</div></div>' +
+      '<div><div class="lab">Для чего</div><p class="txt">' + t.why + '</p></div>' +
+      '<div><div class="lab">Как играть</div><ol>' + steps + '</ol></div>' +
+      '<div class="safe"><div class="lab">На что обратить внимание</div><p class="txt">' + t.safe + '</p></div>' +
+      // ЗАГЛУШКА: заменить на реальную ссылку на покупку этой игрушки
+      '<div class="buy"><a class="btn" href="https://example.com/" target="_blank" rel="noopener noreferrer" data-placeholder="link">Где купить</a></div>' +
+    '</div></article>';
+}
+
+function pick() {
+  var b = AGES[state.age];
+  var byAge = TOYS.filter(function (t) { return t.a[0] < b.max && t.a[1] > b.min; });
+  if (!state.cats.length) return { list: byAge, fallback: false };
+  var scored = byAge.map(function (t) {
+    var sc = t.c.filter(function (c) { return state.cats.indexOf(c) > -1; }).length;
+    return { t: t, sc: sc };
+  }).filter(function (x) { return x.sc > 0; });
+  scored.sort(function (a, b2) { return b2.sc - a.sc; });
+  if (!scored.length) return { list: byAge, fallback: true };
+  return { list: scored.map(function (x) { return x.t; }), fallback: false };
+}
+
+function renderResults() {
+  var b = AGES[state.age];
+  var r = pick();
+  var names = state.cats.map(function (id) { return CAT_NAME[id]; });
+  var head = '<div class="res-head"><h2>Игрушки для возраста ' + b.label + '</h2><p>' +
+    (names.length ? 'Направления: ' + names.join(", ") + '. ' : 'Все направления. ') +
+    'Найдено: ' + r.list.length + '.</p></div>';
+  var note = r.fallback ? '<div class="notice">По выбранным направлениям для этого возраста пока ничего нет. Показываем всё, что подходит по возрасту.</div>' : "";
+  var shown = r.list.slice(0, state.shown);
+  var html = head + note;
+  if (!shown.length) {
+    html += '<div class="notice">Для этого возраста пока нет игрушек. Попробуйте выбрать другой возраст.</div>';
+  } else {
+    html += '<div class="grid">' + shown.map(function (t) { return card(t, TOYS.indexOf(t)); }).join("") + '</div>';
+  }
+  if (r.list.length > shown.length) {
+    html += '<div class="more"><button class="btn ghost" id="more" type="button">Показать ещё (' + (r.list.length - shown.length) + ')</button></div>';
+  }
+  document.getElementById("results").innerHTML = html;
+}
+
+function renderChips() {
+  document.getElementById("ages").innerHTML = AGES.map(function (a, i) {
+    return '<label class="chip age"><input type="radio" name="age" value="' + i + '"' + (i === state.age ? " checked" : "") + '><span>' + a.label + '</span></label>';
+  }).join("");
+  document.getElementById("cats").innerHTML = CATS.map(function (c) {
+    return '<label class="chip cat"><input type="checkbox" value="' + c.id + '"' + (state.cats.indexOf(c.id) > -1 ? " checked" : "") + '><span>' + c.name + '</span></label>';
+  }).join("");
+}
+
+function scrollTo(id) {
+  var el = document.getElementById(id);
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+}
+
+document.getElementById("ages").addEventListener("change", function (e) {
+  if (e.target.name === "age") { state.age = +e.target.value; state.shown = 6; renderResults(); }
+});
+document.getElementById("cats").addEventListener("change", function (e) {
+  var id = e.target.value, i = state.cats.indexOf(id);
+  if (e.target.checked && i < 0) state.cats.push(id);
+  if (!e.target.checked && i > -1) state.cats.splice(i, 1);
+  state.shown = 6; renderResults();
+});
+document.getElementById("show").addEventListener("click", function () { renderResults(); scrollTo("results"); });
+document.getElementById("reset").addEventListener("click", function () { state.cats = []; state.shown = 6; renderChips(); renderResults(); });
+document.getElementById("goPicker").addEventListener("click", function () { scrollTo("picker"); });
+document.getElementById("results").addEventListener("click", function (e) {
+  if (e.target.id === "more") { state.shown += 6; renderResults(); }
+});
+
+renderChips();
+renderResults();
+</script>
+
+</body></html>
